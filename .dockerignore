@@ -1,9 +1,6 @@
-**/.git/
-**/.gitignore
-**/node_modules/
-**/dist/
-**/.svelte-kit/
-*.md
+.git/
+.claude/
+.venv/
+**/__pycache__/
 data/
 .env
-.example.env

@@ -1,25 +1,8 @@
-# ---- Stage 1: Build SPA ----
-FROM oven/bun:1-alpine AS node
+FROM python:3.14-slim
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/
 WORKDIR /app
-COPY dashboard/package.json dashboard/bun.lock ./
-RUN bun install --frozen-lockfile
-COPY dashboard/ .
-RUN bun run build
-
-# ---- Stage 2: Build Go binary ----
-FROM golang:1.26-alpine AS build
-WORKDIR /build
-COPY go.mod go.sum ./
-RUN go mod download
+ENV IN_DOCKER=1 PATH="/app/.venv/bin:$PATH"
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen
 COPY . .
-COPY --from=node /app/dist ./dashboard/dist
-RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o guardian .
-
-# ---- Stage 3: Runtime ----
-FROM alpine:latest
-WORKDIR /app
-RUN apk add --no-cache ca-certificates
-COPY --from=build /build/guardian /app/guardian
-EXPOSE 8082 8083
-VOLUME ["/app/data"]
-CMD ["/app/guardian"]
+CMD ["python", "main.py"]

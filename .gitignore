@@ -5,9 +5,9 @@
 # persistent data
 data/
 
-# frontend build artifacts
-dashboard/dist/
-**/node_modules/
+# python
+__pycache__/
+.venv/
 
 # claude code worktrees
 .claude/
