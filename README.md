@@ -22,7 +22,13 @@ Image responses are sent with `no-store` so that bans and view counts apply to e
 
 ```bash
 cp .example.env .env   # then edit it
-docker compose up --build -d
+docker compose up -d
+```
+
+To update:
+
+```bash
+docker compose pull && docker compose up -d
 ```
 
 Public images on `http://localhost:8082`, dashboard on `http://127.0.0.1:8083`.

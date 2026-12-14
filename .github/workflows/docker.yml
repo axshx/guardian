@@ -1,0 +1,41 @@
+name: docker
+
+on:
+  push:
+    branches: [v2]
+    paths:
+      - backend/**
+      - pages/**
+      - main.py
+      - theme.py
+      - pyproject.toml
+      - uv.lock
+      - Dockerfile
+      - .dockerignore
+      - .github/workflows/docker.yml
+  workflow_dispatch:
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/axshx/guardian:latest
+            ghcr.io/axshx/guardian:${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/axshx/guardian
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

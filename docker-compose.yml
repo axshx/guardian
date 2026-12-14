@@ -1,6 +1,6 @@
 services:
   guardian:
-    build: .
+    image: ghcr.io/axshx/guardian:latest
     container_name: guardian
     # the dashboard (8083) has no login, so keep it on localhost behind a proxy that has one
     ports:
